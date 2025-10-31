@@ -1,0 +1,520 @@
+
+.dashboard-container {
+  height: 100vh;
+  background: #0b0e14;
+  color: #e0e0e0;
+}
+
+
+.sidenav {
+  width: 250px;
+  background: #0a0b10;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #1c1c1c;
+  box-shadow: inset -1px 0 0 #1b1b1b;
+  transition: all 0.3s ease;
+  overflow: hidden; /* ✅ prevents scrollbars */
+  height: 100vh; /* full viewport height */
+}
+
+
+
+.sidenav-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 22px;
+  border-bottom: 1px solid #1c1c1c;
+
+  .logo-icon {
+    color: #ffffff;
+    font-size: 26px;
+  }
+
+  .logo-text {
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 16px;
+  }
+}
+
+/* --- FIX SPACING BETWEEN NAV ITEMS --- */
+::ng-deep .mat-mdc-list-item {
+  color: #ffffff !important;
+  font-weight: 500;
+  font-size: 15px;
+  border-radius: 6px;
+  margin: 6px 12px; /* adds vertical + horizontal gap */
+  padding: 10px 14px !important; /* better breathing space */
+  transition: background 0.3s ease;
+}
+
+::ng-deep .mat-mdc-list-item .mat-icon {
+  color: #ffffff !important;
+  margin-right: 12px;
+  vertical-align: middle;
+  font-size: 22px;
+}
+
+::ng-deep .mat-mdc-list-item:hover {
+  background-color: rgba(100, 181, 246, 0.15) !important;
+}
+
+::ng-deep .mat-mdc-list-item.active {
+  background: linear-gradient(90deg, rgba(25, 118, 210, 0.4), rgba(100, 181, 246, 0.3)) !important;
+  box-shadow: inset 3px 0 0 #64b5f6;
+}
+
+/* optional: rounded hover effect */
+::ng-deep .mat-mdc-list-item:hover,
+::ng-deep .mat-mdc-list-item.active {
+  border-radius: 8px;
+}
+
+.sidenav::-webkit-scrollbar {
+  width: 6px;
+}
+.sidenav::-webkit-scrollbar-thumb {
+  background: #1e1e1e;
+  border-radius: 3px;
+}
+/* ✅ Removes scrollbar inside Angular Material sidenav completely */
+::ng-deep .mat-drawer-inner-container {
+  overflow: hidden !important;
+}
+
+
+.main-toolbar {
+  background: #121522;
+  color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  height: 64px;
+  overflow: visible; 
+  .toolbar-title {
+    font-size: 18px;
+    font-weight: 600;
+    border-bottom: 2px solid #64b5f6;
+    padding-bottom: 4px;
+  }
+.toolbar-right {
+    display: flex;
+    align-items: center;
+}
+
+  .toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 16px; 
+    margin-top: 2px; 
+  }
+
+    .menu-icon {
+    font-size: 28px;
+    color: #ffffff;
+    cursor: pointer;
+  }
+   .user-info {
+      display: flex;
+      align-items: center;
+      gap: 10px; 
+      background: #1b1f2b;
+      border-radius: 22px;
+      padding: 6px 14px;
+      color: #e0e0e0;
+      overflow: visible;
+
+      mat-icon {
+        font-size: 26px; 
+        margin-top: 1px;
+      }
+    }
+  }
+
+
+
+
+.stats-section {
+  width: 95%;
+  margin: 25px auto; 
+  padding: 0 20px;
+
+  mat-grid-list {
+    width: 100%;
+  }
+
+  .mat-grid-tile {
+    overflow: visible !important;
+  }
+
+ .stat-card {
+  color: #fff;
+  border-radius: 12px;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+width: 100%;
+ overflow: visible;
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 4px 14px rgba(100, 181, 246, 0.3);
+    }
+
+
+      .card-content {
+      display: flex;
+      flex-direction: column; 
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      overflow: visible;
+      height: 100%;
+      padding: 10px;
+    }
+    
+  
+      mat-icon {
+        font-size: 30px;
+      }
+       .icon-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      overflow: visible;
+       }
+       mat-icon {
+        font-size: 32px;
+        color: #ffffff;
+        overflow: visible;
+      }
+
+      h2 {
+        font-size: 28px;
+        margin: 0;
+      }
+
+      p {
+        font-size: 13px;
+        opacity: 0.9;
+      }
+    }
+  }
+ .icon-text {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      overflow: visible;
+      line-height: 1;
+      
+ }
+card-left {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px; 
+  }
+
+   mat-icon {
+        font-size: 26px;
+        color: #fff;
+        position: relative;
+        top: 1px; 
+      }
+
+  .stat-label {
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .stat-value {
+    font-size: 24px;
+    font-weight: 700;
+    margin-top: 4px;
+  }
+
+
+
+.charts-section {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  width: 96%;
+  margin: 30px auto;
+  align-items: stretch;
+  justify-content: center;
+
+  .chart-card {
+    background: #1a1e2d;
+    border-radius: 12px;
+    color: #ffffff;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    min-height: 280px;
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 18px rgba(100, 181, 246, 0.25);
+    }
+
+
+    
+    h3 {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #90caf9;
+      margin-bottom: 16px;
+      text-transform: capitalize;
+
+      mat-icon {
+        font-size: 22px;
+        color: #64b5f6;
+      }
+    }
+
+
+
+    
+    .chart-container {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 220px; 
+    }
+
+    canvas {
+      width: 100% !important;
+      height: 100% !important;
+      max-width: 100%;
+      max-height: 220px;
+      object-fit: contain; 
+    }
+  }
+}
+
+
+.bottom-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 28px;
+  width: 96%;
+  margin: 30px auto;
+
+  mat-card {
+    flex: 1;
+    background: #1a1d27;
+    border-radius: 12px;
+    padding: 24px;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    transition: all 0.3s ease;
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 18px rgba(100, 181, 246, 0.25);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      padding-bottom: 10px;
+
+      mat-icon {
+        font-size: 24px;
+        color: #64b5f6;
+      }
+
+      h3 {
+        font-size: 16px;
+        font-weight: 600;
+        color: #90caf9;
+        margin: 0;
+      }
+    }
+  }
+.activity-card {
+  .activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    overflow-y: auto;
+    max-height: 250px;
+    padding-right: 8px;
+
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 6px;
+    }
+  }
+
+  .activity-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 12px 16px; 
+    border-radius: 10px;
+    overflow: visible; 
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .activity-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow: visible; 
+
+      mat-icon {
+        font-size: 22px;
+        color: #4caf50;
+        overflow: visible; 
+        min-width: 22px; 
+        min-height: 22px;
+      }
+
+      .activity-message {
+        font-size: 14px;
+        color: #ffffff;
+        white-space: nowrap;
+      }
+    }
+
+    .activity-right {
+      .activity-time {
+        font-size: 12px;
+        color: #90caf9;
+        white-space: nowrap;
+      }
+    }
+  }
+}
+}
+.actions-card {
+  background: #0e1117;
+  border-radius: 12px;
+  padding: 24px;
+  color: #ffffff;
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 10px;
+
+    mat-icon {
+      font-size: 24px;
+      color: #64b5f6;
+    }
+
+    h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #90caf9;
+      margin: 0;
+    }
+  }
+
+  .action-buttons {
+    display: flex;
+    flex-direction: column; 
+    align-items: stretch;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .btn {
+    width: 100%;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 0;
+    border-radius: 8px;
+    text-transform: none;
+    letter-spacing: 0.4px;
+    transition: all 0.3s ease;
+    background: #1a1d25;
+    border: 1px solid #2a3242;
+    color: #e0e0e0;
+
+    /* ✅ FIXED ICON VISIBILITY + ALIGNMENT */
+    mat-icon {
+      font-size: 22px; 
+      color: #64b5f6;
+      position: relative;
+      top: 0; 
+      line-height: 1;
+      height: 24px; 
+      width: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    span {
+      position: relative;
+      top: 1px; 
+    }
+
+    &:hover {
+      background: #212634;
+      border-color: #64b5f6;
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+}
+/* ======= RESPONSIVE DESIGN ======= */
+@media (max-width: 1024px) {
+  .charts-section {
+    grid-template-columns: 1fr;
+  }
+
+  .bottom-section {
+    flex-direction: column;
+  }
+
+  .stats-section mat-grid-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

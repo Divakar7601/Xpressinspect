@@ -1,0 +1,331 @@
+@use '@angular/material' as mat;
+
+@include mat.core();
+
+$primary: mat.define-palette(mat.$indigo-palette, 500);
+$accent: mat.define-palette(mat.$pink-palette, A200);
+$warn: mat.define-palette(mat.$red-palette);
+
+$dark-theme: mat.define-dark-theme((
+  color: (
+    primary: $primary,
+    accent: $accent,
+    warn: $warn,
+  ),
+));
+
+@include mat.all-component-themes($dark-theme);
+
+
+@include mat.all-component-themes($my-theme);
+
+/* ===== Global Body ===== */
+html, body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: 'Roboto', sans-serif;
+  background: linear-gradient(135deg, #0f172a, #1e293b, #0f172a);
+  color: #fff;
+}
+
+/* ===== Wrapper (Full Page Centered) ===== */
+.login-wrapper { 
+  display: flex; 
+  justify-content: center; 
+  align-items: center; 
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden; /* ✅ Stops extra scroll on small shadow margins */
+  background: linear-gradient(135deg, #0f172a, #1e293b, #0f172a);
+  font-family: 'Roboto', sans-serif;
+}
+
+/* ===== Card ===== */
+.login-card {
+  width: 380px;
+  padding: 40px 35px;
+  border-radius: 12px;
+  background: #111827;
+  color: white;
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+/* ===== Logo / Branding ===== */
+.logo {
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.brand {
+  color: #64b5f6;
+}
+
+/* ===== Title ===== */
+.title {
+  text-align: center;
+  margin: 10px 0 25px;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+/* ===== Input Fields ===== */
+mat-form-field.full-width {
+  width: 100%;
+  margin-bottom: 15px; 
+}
+
+/* === FIX: Angular Material Auto Height Issue === */
+::ng-deep .mat-mdc-text-field-wrapper {
+  height: 56px !important; /* ✅ Standard height */
+  flex: 0 0 auto !important; /* ✅ Prevent expansion */
+}
+
+::ng-deep .mat-mdc-form-field-infix {
+  padding: 18px 0 !important; /* restore proper vertical padding */
+  display: flex;
+  align-items: center;
+}
+
+/* ===== Input Styling ===== */
+::ng-deep .mat-mdc-form-field .mdc-notched-outline__leading,
+::ng-deep .mat-mdc-form-field .mdc-notched-outline__trailing,
+::ng-deep .mat-mdc-form-field .mdc-notched-outline__notch {
+  border-color: #444 !important;
+}
+
+::ng-deep .mat-mdc-form-field.mat-focused .mdc-notched-outline__leading,
+::ng-deep .mat-mdc-form-field.mat-focused .mdc-notched-outline__trailing,
+::ng-deep .mat-mdc-form-field.mat-focused .mdc-notched-outline__notch {
+  border-color: #1e88e5 !important;
+}
+
+/* ===== Input Text / Label Colors ===== */
+::ng-deep .mat-mdc-input-element {
+  color: #fff !important;
+  caret-color: #fff !important;
+}
+
+::ng-deep input::placeholder {
+  color: #9ca3af !important;
+}
+
+::ng-deep .mat-mdc-floating-label {
+  color: #fff !important;
+  opacity: 0.9;
+}
+
+::ng-deep .mat-mdc-form-field.mat-focused .mat-mdc-floating-label {
+  color: #64b5f6 !important;
+}
+
+/* ===== Checkbox Section ===== */
+.remember-section {
+  margin: 4px 0 10px;
+}
+
+::ng-deep .mat-mdc-checkbox .mdc-label {
+  color: #ffffff !important;
+  font-size: 14px;
+}
+
+::ng-deep .mat-mdc-checkbox.mat-mdc-checkbox-checked .mdc-checkbox__background {
+  background-color: #1e88e5 !important;
+  border-color: #1e88e5 !important;
+}
+
+/* ===== Buttons ===== */
+.sign-in-btn {
+  width: 100%;
+  padding: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 8px;
+  background: #f9fafb !important;
+  color: #111827 !important;
+  text-transform: none !important;
+  box-shadow: none !important;
+  transition: 0.2s ease-in-out;
+}
+
+.sign-in-btn:hover {
+  background: #e5e7eb !important;
+}
+
+/* ===== Links ===== */
+.forgot-link {
+  text-align: center;
+  margin: 12px 0 16px;
+}
+
+.forgot-link a {
+  font-size: 14px;
+  color: #64b5f6 !important;
+  text-decoration: none;
+}
+
+.forgot-link a:hover {
+  text-decoration: underline;
+}
+
+/* ===== Divider ===== */
+.divider {
+  text-align: center;
+  margin: 20px 0;
+  color: #777;
+  position: relative;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 40%;
+  height: 1px;
+  background: #333;
+}
+
+.divider::before {
+  left: 0;
+}
+
+.divider::after {
+  right: 0;
+}
+
+.divider span {
+  background: #111827;
+  padding: 0 10px;
+  font-size: 14px;
+  color: #9ca3af;
+}
+
+/* ===== Social Buttons ===== */
+.social-buttons button {
+  margin-top: 10px;
+  border-radius: 8px;
+  font-weight: 500;
+  text-transform: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
+  width: 100%;
+}
+
+.google-btn {
+  border: 1px solid #444 !important;
+  color: #fff !important;
+}
+
+.google-btn mat-icon {
+  color: #ea4335 !important;
+}
+
+.google-btn:hover {
+  background: rgba(234, 67, 53, 0.1) !important;
+}
+
+.facebook-btn {
+  border: 1px solid #444 !important;
+  color: #fff !important;
+}
+
+.facebook-btn mat-icon {
+  color: #1877f2 !important;
+}
+
+.facebook-btn:hover {
+  background: rgba(24, 119, 242, 0.1) !important;
+}
+
+/* ===== Signup Link ===== */
+.signup {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.signup a {
+  color: #64b5f6 !important;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* ===== Prevent Overflow (white border fix) ===== */
+:host {
+  display: block;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0f172a, #1e293b, #0f172a);
+}
+
+//////////////////////
+
+/* === GLOBAL WHITE BORDER FIX === */
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+  height: 100% !important;
+  width: 100% !important;
+  overflow: hidden !important;
+  background-color: #0a0f1a !important; /* ✅ solid base color */
+  background-image: none !important;
+  box-sizing: border-box;
+}
+
+/* Disable scrollbars and subpixel glow */
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Roboto', sans-serif;
+  -webkit-font-smoothing: none !important;
+  -moz-osx-font-smoothing: grayscale !important;
+  background: linear-gradient(135deg, #0f172a, #1e293b, #0f172a) fixed !important;
+}
+
+/* Ensure wrapper truly fills viewport */
+.login-wrapper {
+  position: fixed; /* ✅ instead of flex container height */
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #0f172a, #1e293b, #0f172a) fixed;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Remove any Material outline or borders */
+.login-card, .mat-mdc-card, .mat-mdc-card-outlined {
+  border: none !important;
+  outline: none !important;
+  box-shadow: 0px 0px 18px rgba(0, 0, 0, 0.45) !important;
+  background: #111827 !important;
+}
+
+/* Kill any accidental focus or highlight border */
+*:focus {
+  outline: none !important;
+}

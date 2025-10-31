@@ -1,0 +1,71 @@
+<div class="login-wrapper">
+  <mat-card class="login-card">
+    <div class="logo">
+      <span class="brand">PAPL</span>
+    </div>
+
+    <h2 class="title">Sign in</h2>
+
+    <form (ngSubmit)="onLogin()">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Email</mat-label>
+        <input
+          matInput
+          type="email"
+          [(ngModel)]="email"
+          name="email"
+          required
+        />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Password</mat-label>
+        <input
+          matInput
+          type="password"
+          [(ngModel)]="password"
+          name="password"
+          required
+        />
+      </mat-form-field>
+
+      <div class="remember-section">
+        <mat-checkbox
+          color="primary"
+          class="white-text"
+          [(ngModel)]="rememberMe"
+          name="rememberMe"
+        >
+          Remember me
+        </mat-checkbox>
+      </div>
+
+      <button
+        mat-raised-button
+        color="primary"
+        class="full-width sign-in-btn"
+        type="submit"
+      >
+        Sign In
+      </button>
+
+      <div class="forgot-link">
+        <a href="#">Forgot your password?</a>
+      </div>
+
+      <div class="divider"><span>or</span></div>
+
+      <div class="social-buttons">
+        <button mat-stroked-button class="full-width google-btn">
+          <mat-icon svgIcon="google"></mat-icon>
+          Sign in with Google
+        </button>
+       
+      </div>
+
+      <div class="signup">
+        Don’t have an account? <a href="#">Sign up</a>
+      </div>
+    </form>
+  </mat-card>
+</div>
